@@ -11,13 +11,13 @@ public class PlayerController : MonoBehaviour
     private Rigidbody2D _rigidbody2D;
     private float horizontalinput;
     private bool isJumpPressed;
-    private Animator m_animator;
+    
 
 
     private void Awake()
     {
         _rigidbody2D = GetComponent<Rigidbody2D>();
-
+       
     }
 
     // Update is called once per frame
@@ -36,11 +36,11 @@ public class PlayerController : MonoBehaviour
         float x = horizontalinput * moveSpeed;
         float y = _rigidbody2D.velocity.y;
         _rigidbody2D.velocity = new Vector2(x, y);
-        m_animator.SetInteger("AnimState", 1);
+        
 
         if (isJumpPressed)
         {
-            _rigidbody2D.velocity = new Vector2(_rigidbody2D.velocityX, jumpForce);
+            _rigidbody2D.velocity = new Vector2(_rigidbody2D.velocity.x, jumpForce);
             isJumpPressed = false;
         }
     }
